@@ -21,6 +21,21 @@ function App() {
     setIsAddModalOpen(false);
   };
 
+  const doTodo = (id) => {
+    const updatedTodos = todos.map((todo) => {
+      if (todo.id === id) {
+        todo.isCompleted = true;
+      }
+      return todo;
+    });
+    setTodos(updatedTodos);
+  };
+
+  const removeTodo = (id) => {
+    const updatedTodos = todos.filter((todo) => todo.id !== id);
+    setTodos(updatedTodos);
+  };
+
   return (
     <>
       <Header />
@@ -86,12 +101,26 @@ function App() {
           <div className="space-y-5">
             <p className="text-sm">تسک های موجود:</p>
             {todos.map((todo) => (
-              <Todo key={todo.id} {...todo} />
+              <Todo
+                key={todo.id}
+                {...todo}
+                onDo={doTodo}
+                onRemove={removeTodo}
+              />
             ))}
           </div>
           <div className="space-y-5">
             <p className="text-sm">تسک‌های تکمیل‌شده</p>
-            <Todo />
+            {todos
+              .filter((todo) => todo.isCompleted)
+              .map((todo) => (
+                <Todo
+                  key={todo.id}
+                  {...todo}
+                  onDo={doTodo}
+                  onRemove={removeTodo}
+                />
+              ))}
           </div>
         </section>
       </main>
