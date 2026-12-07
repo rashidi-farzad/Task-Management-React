@@ -3,8 +3,24 @@ import Footer from "./components/Footer/Footer";
 import Header from "./components/Header/Header";
 import Todo from "./components/Todo/Todo";
 import AddTodoModal from "./components/AddTodoModal/AddTodoModal";
+import { useState } from "react";
 
 function App() {
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [todos, setTodos] = useState([]);
+
+  const addTodo = (title, description, isImportant) => {
+    const newTodo = {
+      id: crypto.randomUUID(),
+      title,
+      description,
+      isImportant,
+      isCompleted: false,
+    };
+    setTodos([...todos, newTodo]);
+    setIsAddModalOpen(false);
+  };
+
   return (
     <>
       <Header />
@@ -51,7 +67,12 @@ function App() {
               </div>
             </div>
 
-            <button id="open-dialog" cla>
+            <button
+              id="open-dialog"
+              onClick={() => {
+                setIsAddModalOpen(true);
+              }}
+            >
               <span> ایجاد جدید </span>
               <div className="btn-divider"></div>
               <span>
@@ -64,7 +85,9 @@ function App() {
         <section id="tasks" className="space-y-30 mt-5">
           <div className="space-y-5">
             <p className="text-sm">تسک های موجود:</p>
-            <Todo />
+            {todos.map((todo) => (
+              <Todo key={todo.id} {...todo} />
+            ))}
           </div>
           <div className="space-y-5">
             <p className="text-sm">تسک‌های تکمیل‌شده</p>
@@ -73,7 +96,14 @@ function App() {
         </section>
       </main>
 
-      {/* <AddTodoModal /> */}
+      {isAddModalOpen && (
+        <AddTodoModal
+          onClose={() => {
+            setIsAddModalOpen(false);
+          }}
+          addTodoHandler={addTodo}
+        />
+      )}
 
       <Footer />
     </>
