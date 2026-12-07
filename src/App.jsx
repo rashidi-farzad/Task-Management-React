@@ -4,6 +4,7 @@ import Header from "./components/Header/Header";
 import Todo from "./components/Todo/Todo";
 import AddTodoModal from "./components/AddTodoModal/AddTodoModal";
 import { useState } from "react";
+import NoTodo from "./components/NoTodo/NoTodo";
 
 function App() {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -97,23 +98,11 @@ function App() {
           </div>
         </div>
 
-        <section id="tasks" className="space-y-30 mt-5">
-          <div className="space-y-5">
-            <p className="text-sm">تسک های موجود:</p>
-            {todos.map((todo) => (
-              <Todo
-                key={todo.id}
-                {...todo}
-                onDo={doTodo}
-                onRemove={removeTodo}
-              />
-            ))}
-          </div>
-          <div className="space-y-5">
-            <p className="text-sm">تسک‌های تکمیل‌شده</p>
-            {todos
-              .filter((todo) => todo.isCompleted)
-              .map((todo) => (
+        {todos.length ? (
+          <section id="tasks" className="space-y-30 mt-5">
+            <div className="space-y-5">
+              <p className="text-sm">تسک های موجود:</p>
+              {todos.map((todo) => (
                 <Todo
                   key={todo.id}
                   {...todo}
@@ -121,8 +110,28 @@ function App() {
                   onRemove={removeTodo}
                 />
               ))}
-          </div>
-        </section>
+            </div>
+            <div className="space-y-5">
+              <p className="text-sm">تسک‌های تکمیل‌شده</p>
+              {todos.filter((todo) => todo.isCompleted).length ? (
+                todos
+                  .filter((todo) => todo.isCompleted)
+                  .map((todo) => (
+                    <Todo
+                      key={todo.id}
+                      {...todo}
+                      onDo={doTodo}
+                      onRemove={removeTodo}
+                    />
+                  ))
+              ) : (
+                <NoTodo />
+              )}
+            </div>
+          </section>
+        ) : (
+          <NoTodo />
+        )}
       </main>
 
       {isAddModalOpen && (
