@@ -1,122 +1,83 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import "./App.css";
+import Footer from "./components/Footer/Footer";
+import Header from "./components/Header/Header";
+import Todo from "./components/Todo/Todo";
+import AddTodoModal from "./components/AddTodoModal/AddTodoModal";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+      <Header />
+
+      <main className="container pb-25">
+        <div id="headline" className="space-y-3">
+          <h1 className="title">
+            <img src="./public/images/hourglass.png" className="size-8" />
+            <span> مدیریت و برنامه ریزی </span>
+          </h1>
+          <p className="max-w-[750px] text-zinc-700 text-sm font-Vazir-Medium!">
+            سبز تسک ابزاری قدرتمند برای سازماندهی وظایف روزمره، برنامه‌ریزی
+            پروژه‌ها و افزایش بهره‌وری شماست. با رابط کاربری ساده و امکانات
+            پیشرفته، از پیگیری وظایف تا همکاری تیمی را به آسانی مدیریت کنید.
           </p>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
 
-      <div className="ticks"></div>
+        <div className="mt-14 border-b w-full border-zinc-200 flex items-center py-3 justify-between">
+          <div></div>
+          <div className="flex items-center gap-2">
+            <div className="dropdown">
+              <input id="dd-toggle" type="checkbox" hidden />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+              <label className="dd-btn" for="dd-toggle">
+                <span>نمایش فقط</span>
+                <i className="fa-solid fa-chevron-down"></i>
+              </label>
+
+              <div className="dropdown_menu" role="menu">
+                <div className="dropdown-label">
+                  <p className="text-start text-xs opacity-60">نمایش فقط</p>
+                </div>
+                <div className="py-1">
+                  <label for="dd-toggle" className="menu-item">
+                    همه
+                  </label>
+                  <label for="dd-toggle" className="menu-item">
+                    تکمیل شده ها
+                  </label>
+                  <label for="dd-toggle" className="menu-item">
+                    در انتظار انجام
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <button id="open-dialog" cla>
+              <span> ایجاد جدید </span>
+              <div className="btn-divider"></div>
+              <span>
+                <i className="fa-solid fa-plus"></i>
+              </span>
+            </button>
+          </div>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+        <section id="tasks" className="space-y-30 mt-5">
+          <div className="space-y-5">
+            <p className="text-sm">تسک های موجود:</p>
+            <Todo />
+          </div>
+          <div className="space-y-5">
+            <p className="text-sm">تسک‌های تکمیل‌شده</p>
+            <Todo />
+          </div>
+        </section>
+      </main>
+
+      {/* <AddTodoModal /> */}
+
+      <Footer />
     </>
-  )
+  );
 }
 
-export default App
+export default App;
