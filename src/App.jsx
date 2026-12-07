@@ -9,8 +9,11 @@ import NoTodo from "./components/NoTodo/NoTodo";
 function App() {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [todos, setTodos] = useState([]);
+  const [filter, setFilter] = useState("all");
 
   const addTodo = (title, description, isImportant) => {
+    // Validation ✅
+
     const newTodo = {
       id: crypto.randomUUID(),
       title,
@@ -18,7 +21,9 @@ function App() {
       isImportant,
       isCompleted: false,
     };
+
     setTodos([...todos, newTodo]);
+
     setIsAddModalOpen(false);
   };
 
@@ -27,14 +32,25 @@ function App() {
       if (todo.id === id) {
         todo.isCompleted = true;
       }
+
       return todo;
     });
+
     setTodos(updatedTodos);
   };
 
   const removeTodo = (id) => {
     const updatedTodos = todos.filter((todo) => todo.id !== id);
     setTodos(updatedTodos);
+  };
+
+  const filteredTodos = () => {
+    if (filter === "all") return todos;
+
+    if (filter === "completed") return todos.filter((todo) => todo.isCompleted);
+
+    if (filter === "not-completed")
+      return todos.filter((todo) => !todo.isCompleted);
   };
 
   return (
@@ -61,22 +77,38 @@ function App() {
               <input id="dd-toggle" type="checkbox" hidden />
 
               <label className="dd-btn" for="dd-toggle">
-                <span>نمایش فقط</span>
+                <span>
+                  نمایش{" "}
+                  {filter === "all"
+                    ? "همه"
+                    : filter === "completed"
+                    ? "تکمیل شده‌ها"
+                    : "تکمیل نشده‌ها"}
+                </span>
                 <i className="fa-solid fa-chevron-down"></i>
               </label>
 
               <div className="dropdown_menu" role="menu">
-                <div className="dropdown-label">
-                  <p className="text-start text-xs opacity-60">نمایش فقط</p>
-                </div>
                 <div className="py-1">
-                  <label for="dd-toggle" className="menu-item">
+                  <label
+                    for="dd-toggle"
+                    className="menu-item"
+                    onClick={() => setFilter("all")}
+                  >
                     همه
                   </label>
-                  <label for="dd-toggle" className="menu-item">
+                  <label
+                    for="dd-toggle"
+                    className="menu-item"
+                    onClick={() => setFilter("completed")}
+                  >
                     تکمیل شده ها
                   </label>
-                  <label for="dd-toggle" className="menu-item">
+                  <label
+                    for="dd-toggle"
+                    className="menu-item"
+                    onClick={() => setFilter("not-completed")}
+                  >
                     در انتظار انجام
                   </label>
                 </div>
@@ -102,7 +134,7 @@ function App() {
           <section id="tasks" className="space-y-30 mt-5">
             <div className="space-y-5">
               <p className="text-sm">تسک های موجود:</p>
-              {todos.map((todo) => (
+              {filteredTodos().map((todo) => (
                 <Todo
                   key={todo.id}
                   {...todo}
